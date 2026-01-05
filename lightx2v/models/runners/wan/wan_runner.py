@@ -120,7 +120,7 @@ class WanRunner(DefaultRunner):
 
         text_encoder = T5EncoderModel(
             text_len=self.config["text_len"],
-            dtype=torch.bfloat16,
+            dtype=GET_DTYPE(),
             device=t5_device,
             checkpoint_path=t5_original_ckpt,
             tokenizer_path=tokenizer_path,

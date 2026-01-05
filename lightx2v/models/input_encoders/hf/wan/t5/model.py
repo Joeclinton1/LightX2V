@@ -265,6 +265,8 @@ class T5Attention(nn.Module):
         # compute attention (T5 does not use scaling)
         attn = torch.einsum("binc,bjnc->bnij", q, k) + attn_bias
         attn = F.softmax(attn.float(), dim=-1).type_as(attn)
+        if attn.dtype != v.dtype:
+            attn = attn.to(v.dtype)
         x = torch.einsum("bnij,bjnc->binc", attn, v)
         x = x.reshape(b, -1, n * c)
         x = self.o(x)

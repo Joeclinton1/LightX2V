@@ -1,6 +1,8 @@
 import torch
 import torch.nn as nn
 
+from lightx2v.utils.envs import GET_DTYPE
+
 try:
     from vllm import _custom_ops as ops
 except ImportError:
@@ -476,7 +478,7 @@ class Q8FQuantLinearFp8(nn.Module):
             self.bias.float() if self.bias is not None else None,
             input_tensor_scale,
             self.weight_scale.float(),
-            out_dtype=torch.bfloat16,
+            out_dtype=GET_DTYPE(),
         )
         return output_tensor
 
